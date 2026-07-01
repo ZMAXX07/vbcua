@@ -24,6 +24,9 @@ COPY requirements.txt /app/
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
+# Pre-download NLTK datasets to prevent runtime network delays/failures during startup
+RUN python -m nltk.downloader vader_lexicon punkt
+
 # Copy the entire workspace into the container
 COPY . /app/
 
@@ -34,5 +37,5 @@ RUN mkdir -p /app/uploads /app/reports /app/database
 EXPOSE 8000
 EXPOSE 8501
 
-# Default command can be overridden by docker-compose
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Default command can be overridden by docker-compose, binds dynamically to Render's PORT environment variable
+CMD ["sh", "-c", "exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]

@@ -2,18 +2,25 @@ import re
 import nltk
 from backend.core.logging import logger
 
-# Initialize NLTK VADER and Tokenizer data safely
-try:
-    nltk.data.find('sentiment/vader_lexicon.zip')
-except LookupError:
-    logger.info("Downloading NLTK VADER lexicon...")
-    nltk.download('vader_lexicon', quiet=True)
+_nltk_initialized = False
 
-try:
-    nltk.data.find('tokenizers/punkt')
-except LookupError:
-    logger.info("Downloading NLTK punkt tokenizer...")
-    nltk.download('punkt', quiet=True)
+def _init_nltk():
+    """Lazily initialize NLTK VADER and Tokenizer datasets safely."""
+    global _nltk_initialized
+    if not _nltk_initialized:
+        try:
+            nltk.data.find('sentiment/vader_lexicon.zip')
+        except (LookupError, AttributeError):
+            logger.info("Downloading NLTK VADER lexicon...")
+            nltk.download('vader_lexicon', quiet=True)
+        
+        try:
+            nltk.data.find('tokenizers/punkt')
+        except (LookupError, AttributeError):
+            logger.info("Downloading NLTK punkt tokenizer...")
+            nltk.download('punkt', quiet=True)
+        _nltk_initialized = True
+
 
 def analyze_nlp(text: str) -> dict:
     """
@@ -36,6 +43,7 @@ def analyze_nlp(text: str) -> dict:
         }
         
     try:
+        _init_nltk()
         text_lower = text.lower()
         
         # 1. Filler Word Detection

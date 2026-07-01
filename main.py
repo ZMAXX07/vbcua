@@ -88,17 +88,24 @@ def startup_event():
     finally:
         db.close()
 
-    # Load ML models eagerly on startup
-    logger.info("Eagerly loading ML Models on startup...")
-    try:
-        from services.semantic import get_semantic_model
-        from services.transcription import get_whisper_model
-        # Warmup models
-        get_semantic_model()
-        get_whisper_model()
-        logger.info("All ML models successfully warmed up and loaded in memory.")
-    except Exception as e:
-        logger.error(f"Failed to eagerly load ML models: {e}. Lazy loading will be used.")
+    # Load ML models eagerly on startup in a background thread to prevent blocking Render's port scan
+    logger.info("Initializing background thread to eagerly load ML Models on startup...")
+    import threading
+    import time
+    def load_models_async():
+        # Delay model loading by 5 seconds to ensure server binds to port first
+        time.sleep(5)
+        try:
+            from services.semantic import get_semantic_model
+            from services.transcription import get_whisper_model
+            # Warmup models
+            get_semantic_model()
+            get_whisper_model()
+            logger.info("Background thread: All ML models successfully warmed up and loaded in memory.")
+        except Exception as e:
+            logger.error(f"Background thread: Failed to eagerly load ML models: {e}. Lazy loading will be used.")
+
+    threading.Thread(target=load_models_async, daemon=True).start()
 
 # 4. Import and register routes under API v1 namespace
 from backend.routes import auth, users, concepts, audio, ai, reports
@@ -124,6 +131,13 @@ async def root():
     }
 
 if __name__ == "__main__":
-    host = settings.API_HOST
-    port = settings.API_PORT
-    uvicorn.run("main:app", host=host, port=port, reload=True)
+    # Ensure binding to 0.0.0.0 by default for Render compatibility
+    host = os.getenv("API_HOST", "0.0.0.0")
+    # Read the dynamic PORT environment variable provided by Render, fallback to settings.API_PORT
+    port = int(os.getenv("PORT", settings.API_PORT))
+    # Disable reload mode in production
+    is_production = os.getenv("ENV_MODE", "development") == "production"
+    reload_mode = not is_production
+    
+    logger.info(f"Starting server on {host}:{port} (reload={reload_mode}, mode={os.getenv('ENV_MODE', 'development')})")
+    uvicorn.run("main:app", host=host, port=port, reload=reload_mode)
