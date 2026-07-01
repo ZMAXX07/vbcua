@@ -3,6 +3,8 @@ import json
 import time
 from datetime import datetime, timezone
 from sqlalchemy.orm import Session
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 # ReportLab imports
