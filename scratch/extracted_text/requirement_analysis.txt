@@ -1,0 +1,44 @@
+=== FILE: requirement_analysis.docx ===
+
+--- PARAGRAPHS ---
+Software Requirements Specification (SRS) Document
+
+I. System Scope
+The Voice-Based Concept Understanding Analyzer (VBCUA) provides automated speech-to-text semantic analysis and acoustic signal diagnostics to assess cognitive concept mastery from voice explanations. It consists of a FastAPI backend handling computational pipelines and a Streamlit frontend client providing a dashboard.
+II. Functional Requirements
+
+III. Non-Functional Requirements
+
+IV. Use Case Model Matrix
+
+--- TABLES ---
+
+Table 0:
+Date | 30 June 2026
+Team ID | VBCUA-SRS-09
+Project Name | Voice-Based Concept Understanding Analyzer (VBCUA)
+Maximum Marks | Final Submission
+
+Table 1:
+Req ID | Requirement Name | Description | Priority
+FR-1.0 | JWT User Workspace Auth | Register and log in securely to access speaking evaluation workspaces. | High
+FR-2.0 | Acoustic Feature Extraction | Extract energy, duration, and pause ratios from raw WAV signals using Librosa. | High
+FR-3.0 | Whisper Speech-to-Text | Run speech transcription and compute token probability confidence scores. | High
+FR-4.0 | Cosine Semantic Alignment | Score similarity between transcript embeddings and reference concept seeds. | High
+FR-5.0 | Gemini AI Qualitative Mentorship | Assemble qualitative review reports containing gaps and motivational steps. | High
+FR-6.0 | PDF Report Generation | Compile evaluation charts, transcripts, and scores into downloadable PDFs. | Medium
+
+Table 2:
+NFR ID | Attribute Name | Requirement Specification | Verification Method
+NFR-1.0 | Pipeline Performance | Complete ASR, DSP, and LLM processing within 15 seconds for 3-minute clips. | Full Integration Run
+NFR-2.0 | Whisper Accuracy | ASR word accuracy must exceed 85% in environments under 35dB noise. | Acoustic Test Runs
+NFR-3.0 | Credential Cryptography | Store passwords hashed with bcrypt; restrict APIs using JWT tokens. | Secured Auth Tests
+NFR-4.0 | Interface Portability | Frontend must render adaptively on mobile, laptop, and tablet screens. | Browser Audit Checks
+
+Table 3:
+UC ID | Actor Name | Use Case Name | Pre-conditions | Post-conditions
+UC-1.0 | Student | Profile Authentication | Database initialized | Auth Token generated
+UC-2.0 | Student | Record & Upload Speech | Active Token, Target selected | Audio saved in uploads/
+UC-3.0 | AI Pipeline | Process Concept Evaluation | Audio uploaded correctly | Scores stored in SQLite
+UC-4.0 | Student | View Dashboard Metrics | Evaluation successfully run | Matplotlib graphs displayed
+UC-5.0 | Student | Download PDF Evaluation | Result dashboard open | Report saved to local system

@@ -1,0 +1,33 @@
+=== FILE: project_development.docx ===
+
+--- PARAGRAPHS ---
+Project Development & Source Code Structure
+
+I. Technology Stack Justification
+
+II. Source Code Structure Layout
+
+--- TABLES ---
+
+Table 0:
+Date | 30 June 2026
+Team ID | VBCUA-DEV-09
+Project Name | Voice-Based Concept Understanding Analyzer (VBCUA)
+Maximum Marks | Final Submission
+
+Table 1:
+Component Layer | Technology/Package | Role in Project | Technical Justification
+REST Engine | FastAPI + Uvicorn | Core web application backend service router | Asynchronous, fast execution, automatically compiles OpenAPI specifications.
+Digital Signal | Librosa library | Acoustic energy feature, speech rate, pause extraction | Extract RMS energy and zero crossing rates directly from NumPy float arrays.
+Speech to Text | OpenAI Whisper model | Perform voice to text transcription on CPU/GPU | Highly robust against background class noise and speech hesitation.
+Linguistic Match | SentenceTransformers | Calculate cosine similarity of target concepts | Generate high-dimensional vector embeddings to verify semantic completeness.
+Generative AI | Google Gemini API | Perform qualitative feedback tutoring reports | Excellent speed-to-cost ratio, structured JSON outputs, personalized guidance.
+
+Table 2:
+Directory Path | File/Package Name | Primary Purpose | Key Functions Defined
+services/ | transcription.py | Whisper model interactions | get_whisper_model(), transcribe_audio()
+services/ | audio_features.py | Digital signal feature tracking | extract_features(), get_pause_ratio()
+services/ | semantic.py | Cosine completeness scoring | get_sentence_transformer(), get_similarity()
+services/ | gemini.py | Coaching feedback reports | generate_feedback_report()
+frontend/ | plots.py | Metric visualization rendering | plot_score_chart(), plot_metrics_chart()
+backend/routes/ | ai.py | Core pipeline coordinator routes | evaluate_audio_explanation()

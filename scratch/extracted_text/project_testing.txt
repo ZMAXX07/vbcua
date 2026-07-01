@@ -1,0 +1,46 @@
+=== FILE: project_testing.docx ===
+
+--- PARAGRAPHS ---
+Software Test Report (STR)
+
+I. Verification Strategy
+A comprehensive test strategy was executed to audit SQLite db commits, Whisper ASR accuracy, DSP feature extractions, and core API response payloads. Tests were automated using PyTest suites inside backend/tests/.
+II. Test Cases Specification
+
+III. Automated Integration Test Suite Output
+Execution log of verify_full_pipeline.py run:
+=== VBCUA MASTER END-TO-END PIPELINE AUDIT ===
+2026-06-30 20:02:09,749 [INFO] vbcua (logging.py:23) - Logging initialized with level: INFO
+[PASS] 1. All service and architecture modules imported successfully.
+[PASS] 2. SQLite Database schemas checked. All 12 tables exist.
+[PASS] 3a. Mock database records initialized.
+2026-06-30 20:02:25,907 [INFO] vbcua (transcription.py:12) - Loading Whisper model 'base' on cpu...
+2026-06-30 20:02:27,251 [INFO] vbcua (transcription.py:20) - Whisper model loaded successfully.
+2026-06-30 20:02:27,251 [INFO] vbcua (transcription.py:37) - Transcribing audio file: verify_temp_speech.wav
+2026-06-30 20:02:29,251 [INFO] vbcua (transcription.py:58) - Transcription complete in 3.34s. Detected language: en
+2026-06-30 20:02:29,251 [INFO] vbcua (audio_features.py:18) - Extracting audio features...
+[PASS] 3b. AI Pipeline processing (ASR, features, similarity, scoring) validated successfully.
+2026-06-30 20:02:37,909 [INFO] vbcua (reports.py:27) - Generating PDF Report for Evaluation ID: 5
+2026-06-30 20:02:38,884 [INFO] vbcua (reports.py:307) - PDF document successfully compiled by ReportLab.
+[PASS] 3c. ReportLab PDF compiled automatically.
+[PASS] 4. FastAPI routers verified. All 14 endpoints registered successfully.
+====================================================
+MASTER END-TO-END PIPELINE AUDIT COMPLETED SUCCESSFULLY!
+====================================================
+
+--- TABLES ---
+
+Table 0:
+Date | 30 June 2026
+Team ID | VBCUA-STR-09
+Project Name | Voice-Based Concept Understanding Analyzer (VBCUA)
+Maximum Marks | Final Submission
+
+Table 1:
+Test ID | Module | Pre-condition | Input Data | Expected Output | Actual Output | Status
+TC-1.0 | Auth Backend | DB seeded | Uname, pwd | JWT Token | JWT Token | PASS
+TC-2.0 | Whisper ASR | Audio loaded | WAV binary | Transcript text | Text matches | PASS
+TC-3.0 | Librosa DSP | Audio loaded | NumPy array | WPM, Pause ratio | WPM: 240, Pauses: 10% | PASS
+TC-4.0 | SentenceTransformer | Model cached | Texts | Similarity % | Score: 85.3% | PASS
+TC-5.0 | Gemini Core | API key active | JSON prompt | Tutoring JSON | Valid JSON response | PASS
+TC-6.0 | ReportLab | DB record exists | Result schema | PDF bytes | PDF compiled | PASS

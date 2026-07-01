@@ -1,0 +1,50 @@
+=== FILE: project_design.docx ===
+
+--- PARAGRAPHS ---
+System Design & Architecture Document
+
+I. High-Level System Architecture Layout
+VBCUA is structured around a multi-tier Client-Server framework. Streamlit is used for the frontend client interface, FastAPI processes REST requests, and the SQLite storage database acts as the relational storage layer.
+[Insert System Architecture Diagram Here]
+II. Database Schema & Data Models
+The SQLite relational database maintains consistency through normalized tables:
+
+Entity Relationship Model
+The Entity Relationship Diagram (ERD) below outlines the tables, columns, primary keys, foreign keys, and cardinalities that establish referential integrity in the VBCUA database workspace:
+
+Figure 3.1: Entity Relationship Diagram of the VBCUA System
+The entity relationship diagram of the VBCUA database model comprises ten distinct tables engineered to separate user authentication, audio asset tracking, and specific AI evaluation scores. The core entity USER stores profile information with user_id as its Primary Key. Each user session is tracked in SESSION (PK: session_id), linked back via the foreign key user_id. Audio assets uploaded by users are managed in the AUDIO_FILE entity (PK: audio_id), which contains columns for filenames, local storage paths, duration, upload timestamps, and processing status. Target definitions for assessment are stored in REFERENCE_CONCEPT (PK: ref_concept_id), defining concept titles, reference text, and creation times.
+To store multi-dimensional features extracted by the AI pipeline without performance bottlenecks, specific sub-entities are defined. The TRANSCRIPT entity (PK: transcript_id, FK: audio_id) holds speech-to-text text strings. Extracted signal features are persisted in AUDIO_FEATURE (PK: feature_id, FK: audio_id), preserving attributes for zero-crossing rates, RMS energy, and silence pause ratios. NLP and linguistic scores are stored in FILLER_WORD_STATS (PK: filler_id, FK: transcript_id to evaluate speech filler density) and SEMANTIC_SIMILARITY (PK: similarity_id, FK: transcript_id and ref_concept_id to record cosine vector alignments).
+Comprehensive metrics are combined in EVALUATION_RESULT (PK: result_id), which maps to AUDIO_FILE and REFERENCE_CONCEPT via foreign keys. It records overall scores, communication quality scores, and mastery levels (Excellent, Strong, Moderate, Basic, Poor). The final PDF artifact is managed by REPORT (PK: report_id, FK: result_id), saving local file sizes and system paths. The database schema relies heavily on surrogate primary keys (INT auto-increment) to optimize indexing speeds, while explicit foreign keys enforce cascading actions and absolute data integrity across all related evaluation dependencies.
+
+[Insert Data Flow Diagram Here]
+III. API Endpoint Specifications
+
+[Insert API Flow Diagram Here]
+[Insert AI Pipeline Flow Diagram Here]
+
+--- TABLES ---
+
+Table 0:
+Date | 30 June 2026
+Team ID | VBCUA-SAD-09
+Project Name | Voice-Based Concept Understanding Analyzer (VBCUA)
+Maximum Marks | Final Submission
+
+Table 1:
+Table Name | Column Name | Data Type | Constraints | Description
+users | id | INTEGER | PRIMARY KEY, AUTO | Unique identifier for users
+users | username | VARCHAR(50) | UNIQUE, INDEXED | Registration handle
+reference_concepts | id | INTEGER | PRIMARY KEY, AUTO | Concept ID
+reference_concepts | title | VARCHAR(100) | UNIQUE | Topic subject line
+evaluation_results | id | INTEGER | PRIMARY KEY, AUTO | Evaluation ID
+evaluation_results | overall_score | FLOAT | NOT NULL | 60% Semantic + 40% Delivery
+
+Table 2:
+Method | Endpoint Path | Controller Function | Auth Required | Status Code
+POST | /api/v1/auth/register | register_user | No | 201 Created
+POST | /api/v1/auth/login | login_user | No | 200 OK
+GET | /api/v1/concepts/ | list_concepts | Yes (JWT) | 200 OK
+POST | /api/v1/audio/upload | upload_audio | Yes (JWT) | 201 Created
+POST | /api/v1/ai/evaluate | evaluate_audio | Yes (JWT) | 200 OK
+GET | /api/v1/reports/download/{id} | download_report | Yes (JWT) | 200 OK

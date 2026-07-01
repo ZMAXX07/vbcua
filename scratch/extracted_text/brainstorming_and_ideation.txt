@@ -1,0 +1,33 @@
+=== FILE: brainstorming_and_ideation.docx ===
+
+--- PARAGRAPHS ---
+Brainstorming & Idea Prioritization Template
+
+Step 1: Brainstorm and Idea Listing
+Each team member lists out as many ideas as possible without judging them at this stage.
+
+Step 2: Idea Prioritization
+Rate each grouped idea on feasibility and importance, then select the final idea(s) to move forward with.
+
+--- TABLES ---
+
+Table 0:
+Date | 30 June 2026
+Team ID | VBCUA-SB-09
+Project Name | Voice-Based Concept Understanding Analyzer (VBCUA)
+Maximum Marks | Final Submission
+
+Table 1:
+S.No | Team Member | Idea / Suggestion | Category | Group No.
+1 | Aslam | Automatic Voice Completeness Analysis via LLM | AI Assessment | G-1
+2 | Aslam | Acoustic Feature Extraction & Speech Rates via DSP | Audio Processing | G-2
+3 | Aslam | Dynamic VADER Linguistic Sentiment Polarity Tracker | NLP Analysis | G-2
+4 | Aslam | Generative AI qualitative mentoring feedback reports | LLM Integration | G-3
+5 | Aslam | Automatic ReportLab PDF Report Certificate Generator | Automation Utility | G-4
+6 | Aslam | Dockerized deployment architectures for high-scaling classrooms | DevOps Setup | G-5
+
+Table 2:
+Group No. | Final Idea | Feasibility (High/Medium/Low) | Importance (High/Medium/Low) | Priority | Selected (Yes/No)
+G-1 | Automatic Voice Completeness Analysis | High | High | P1 | Yes
+G-2 | Acoustic Delivery Metrics & Sentiment | High | High | P1 | Yes
+G-3 | Generative qualitative tutoring report compiler | High | High | P1 | Yes

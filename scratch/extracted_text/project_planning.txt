@@ -1,0 +1,32 @@
+=== FILE: project_planning.docx ===
+
+--- PARAGRAPHS ---
+Project Planning & Management Document
+
+I. Work Breakdown Structure (WBS)
+The development roadmap was scheduled across iteratively scoped phases using Agile Scrum processes:
+
+II. Risk Assessment & Mitigation Plan
+
+--- TABLES ---
+
+Table 0:
+Date | 30 June 2026
+Team ID | VBCUA-PLAN-09
+Project Name | Voice-Based Concept Understanding Analyzer (VBCUA)
+Maximum Marks | Final Submission
+
+Table 1:
+Task ID | Phase Name | Task Description | Start Day | End Day | Status
+WBS-1.0 | Requirements | Formulate SRS parameters and feasibility studies | Day 1 | Day 3 | Done
+WBS-2.0 | Architecture | Design SQLite database and warm-up server engines | Day 4 | Day 5 | Done
+WBS-3.0 | Core Pipelines | Implement Whisper ASR and Librosa DSP extractions | Day 6 | Day 9 | Done
+WBS-4.0 | AI Analytics | SentenceTransformers and Gemini prompt parameters | Day 10 | Day 12 | Done
+WBS-5.0 | Frontend Client | Style Streamlit SaaS interface and metrics plots | Day 13 | Day 14 | Done
+WBS-6.0 | Verification | Execute PyTest suites and end-to-end runs | Day 15 | Day 16 | Done
+
+Table 2:
+Risk ID | Risk Description | Probability | Severity | Impact Level | Mitigation Strategy
+R-1.0 | ASR Processing Latency | Moderate | High | High | Cache Whisper base model in server RAM at startup.
+R-2.0 | Gemini API Connection Outage | Moderate | High | High | Provide localized rule-based summary fallback module.
+R-3.0 | DB schema lock issues | Low | Moderate | Moderate | Implement SQLAlchemy context scopes for commits.

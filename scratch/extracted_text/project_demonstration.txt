@@ -1,0 +1,31 @@
+=== FILE: project_demonstration.docx ===
+
+--- PARAGRAPHS ---
+Project Demonstration and Evaluation Script
+
+I. Demonstration Scripts & Sequences
+
+II. Feature Core Competencies & Commercial Value
+
+--- TABLES ---
+
+Table 0:
+Date | 30 June 2026
+Team ID | VBCUA-DEMO-09
+Project Name | Voice-Based Concept Understanding Analyzer (VBCUA)
+Maximum Marks | Final Submission
+
+Table 1:
+Step | Duration | Action Description | Features Visualized | Assessment Focus
+1 | 2 Mins | Offline Backend Handling simulation | Sidebar showing Offline Status | Graceful system fallback check
+2 | 2 Mins | User profile secure entrance | JWT registration and log in | Data encryption authentication check
+3 | 3 Mins | Target topic and speech upload | WAV upload and metadata cards | UI responsiveness check
+4 | 3 Mins | Pipeline execution and audit | Step status transitions | Whisper ASR, DSP, and AI analysis run
+5 | 3 Mins | Dashboard layout exploration | 6 KPI cards, Matplotlib score plots | Communication & accuracy metrics
+6 | 2 Mins | PDF Document compilation | PDF file download and opening | Consistent branding check
+
+Table 2:
+Feature Name | Feature Core Competency | Commercial/SaaS Value
+ASR & DSP Pipeline | Extract speaking rate (WPM) and pause ratios instantly on local CPUs. | High scalability, low resource constraints, privacy-preserving.
+Cosine Embedding check | Verify content completeness against semantic context definitions. | Prevents rote memorization biases, validates actual concept understanding.
+ReportLab Compilation | Generates standardized academic report files automatically. | Ready for LMS integration, instant downloadable grading artifacts.

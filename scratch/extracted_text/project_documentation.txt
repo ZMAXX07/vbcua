@@ -1,0 +1,31 @@
+=== FILE: project_documentation.docx ===
+
+--- PARAGRAPHS ---
+User Manual & Deployment Guidelines
+
+I. Local and Docker Deployment Guidelines
+VBCUA offers deployment pipelines for both development and production environments:
+Local EnvironmentInstall requirements: pip install -r requirements.txt. Initialize tables: python main.py. Start Streamlit client interface: streamlit run app.py.
+Docker ContainerizationRun docker-compose up --build to compile images and bind routes. App binds to port 8501, core APIs to port 8000.
+II. User Walkthrough Scenario Steps
+
+III. User Workspace Layout Screenshots
+[Insert VBCUA Dashboard Screenshot Here]
+[Insert Evaluation Result Screenshot Here]
+
+--- TABLES ---
+
+Table 0:
+Date | 30 June 2026
+Team ID | VBCUA-MAN-09
+Project Name | Voice-Based Concept Understanding Analyzer (VBCUA)
+Maximum Marks | Final Submission
+
+Table 1:
+Step | Action Description | Expected UI Feedback | UI Widget Name
+1 | Authenticate user credentials | Sign in workspace logs in; sidebar navigates active | Sign In / Register Tab
+2 | Select target reference topic | Loads description and target keywords | Reference Concept Dropdown
+3 | Upload WAV/MP3 speech file | WAV playback bar appears, size details output | Drag & Drop Audio Uploader
+4 | Trigger speech analysis pipeline | Status indicators show ASR, DSP, and AI progress | Execute Evaluation Button
+5 | Review analysis results | Render 6 KPI cards, text transcripts, and plots | Workspace Metrics Dashboard
+6 | Download compiled report | Download prompt is active, PDF is saved to system | Download PDF Report Button
