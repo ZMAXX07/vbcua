@@ -4,7 +4,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+def get_api_url() -> str:
+    """Dynamically resolves the backend API URL, checking session state if available."""
+    try:
+        import streamlit as st
+        if "api_url" in st.session_state and st.session_state.api_url:
+            return st.session_state.api_url
+    except Exception:
+        pass
+    return os.getenv("API_URL", "http://127.0.0.1:8000")
 
 def get_headers(token: str = None) -> dict:
     headers = {}
@@ -14,7 +22,7 @@ def get_headers(token: str = None) -> dict:
 
 def register_user(username: str, email: str, password: str) -> dict:
     """Registers a new user on the backend."""
-    url = f"{API_URL}/api/v1/auth/register"
+    url = f"{get_api_url()}/api/v1/auth/register"
     payload = {
         "username": username,
         "email": email,
@@ -27,7 +35,7 @@ def register_user(username: str, email: str, password: str) -> dict:
 
 def login_user(username: str, password: str) -> dict:
     """Authenticates user credentials and returns JWT token."""
-    url = f"{API_URL}/api/v1/auth/login"
+    url = f"{get_api_url()}/api/v1/auth/login"
     payload = {
         "username": username,
         "password": password
@@ -40,7 +48,7 @@ def login_user(username: str, password: str) -> dict:
 
 def get_current_user_profile(token: str) -> dict:
     """Retrieves current logged-in user profile details."""
-    url = f"{API_URL}/api/v1/auth/current-user"
+    url = f"{get_api_url()}/api/v1/auth/current-user"
     response = requests.get(url, headers=get_headers(token))
     if response.status_code != 200:
         raise Exception("Failed to fetch user profile")
@@ -48,7 +56,7 @@ def get_current_user_profile(token: str) -> dict:
 
 def get_reference_concepts(token: str) -> list:
     """Fetches all reference concepts seeded in database."""
-    url = f"{API_URL}/api/v1/concepts/"
+    url = f"{get_api_url()}/api/v1/concepts/"
     response = requests.get(url, headers=get_headers(token))
     if response.status_code != 200:
         raise Exception("Failed to retrieve reference concepts")
@@ -56,7 +64,7 @@ def get_reference_concepts(token: str) -> list:
 
 def upload_audio_file(file_bytes: bytes, filename: str, token: str) -> dict:
     """Uploads audio file bytes to the backend."""
-    url = f"{API_URL}/api/v1/audio/upload"
+    url = f"{get_api_url()}/api/v1/audio/upload"
     files = {"file": (filename, file_bytes, "audio/mpeg" if filename.endswith(".mp3") else "audio/wav")}
     response = requests.post(url, files=files, headers=get_headers(token))
     if response.status_code != 201:
@@ -65,7 +73,7 @@ def upload_audio_file(file_bytes: bytes, filename: str, token: str) -> dict:
 
 def evaluate_audio_explanation(audio_file_id: int, concept_id: int, token: str) -> dict:
     """Triggers the full ASR and concept similarity scoring pipeline on the backend."""
-    url = f"{API_URL}/api/v1/ai/evaluate"
+    url = f"{get_api_url()}/api/v1/ai/evaluate"
     params = {
         "audio_file_id": audio_file_id,
         "reference_concept_id": concept_id
@@ -77,7 +85,7 @@ def evaluate_audio_explanation(audio_file_id: int, concept_id: int, token: str) 
 
 def get_evaluation_history(token: str) -> list:
     """Fetches list of previous evaluations for the logged-in user."""
-    url = f"{API_URL}/api/v1/ai/history"
+    url = f"{get_api_url()}/api/v1/ai/history"
     response = requests.get(url, headers=get_headers(token))
     if response.status_code != 200:
         raise Exception("Failed to fetch evaluation history")
@@ -85,7 +93,7 @@ def get_evaluation_history(token: str) -> list:
 
 def get_gemini_feedback(evaluation_result_id: int, token: str) -> dict:
     """Retrieves qualitative Gemini feedback for an evaluation result."""
-    url = f"{API_URL}/api/v1/ai/feedback"
+    url = f"{get_api_url()}/api/v1/ai/feedback"
     params = {"evaluation_result_id": evaluation_result_id}
     response = requests.post(url, params=params, headers=get_headers(token))
     if response.status_code != 200:
@@ -94,7 +102,7 @@ def get_gemini_feedback(evaluation_result_id: int, token: str) -> dict:
 
 def download_report(report_id: int, token: str) -> bytes:
     """Downloads raw PDF bytes from report download endpoint."""
-    url = f"{API_URL}/api/v1/reports/download/{report_id}"
+    url = f"{get_api_url()}/api/v1/reports/download/{report_id}"
     response = requests.get(url, headers=get_headers(token))
     if response.status_code != 200:
         raise Exception("Failed to download PDF report")
@@ -102,7 +110,7 @@ def download_report(report_id: int, token: str) -> bytes:
 
 def list_reports(token: str) -> list:
     """Retrieves all generated reports metadata."""
-    url = f"{API_URL}/api/v1/reports/"
+    url = f"{get_api_url()}/api/v1/reports/"
     response = requests.get(url, headers=get_headers(token))
     if response.status_code != 200:
         raise Exception("Failed to retrieve reports list")
@@ -110,7 +118,7 @@ def list_reports(token: str) -> list:
 
 def generate_report(evaluation_result_id: int, token: str) -> dict:
     """Triggers report generation for an evaluation result ID."""
-    url = f"{API_URL}/api/v1/reports/generate"
+    url = f"{get_api_url()}/api/v1/reports/generate"
     params = {"evaluation_result_id": evaluation_result_id}
     response = requests.post(url, params=params, headers=get_headers(token))
     if response.status_code != 201:
